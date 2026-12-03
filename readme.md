@@ -29,8 +29,3 @@ This project uses [uv](https://astral.sh) to manage Python versions and dependen
    uv sync
    ```
    *This automatically creates a `.venv` folder, installs the required Python version, and installs all project dependencies.*
-
-4. **Run the project:**
-   ```bash
-   uv run main.py
-   ```
