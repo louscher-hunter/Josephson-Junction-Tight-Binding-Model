@@ -5,15 +5,14 @@ Hunter Louscher and Raj Bhandari
 
 -----
 
-Contents:
+## Contents:
 1. [Tight Binding and LCAO](#tight-binding-and-lcao)
-2. [Modeling $s$-Wave Superconductivity](#modeling--wave-superconductivity)
+2. [Modeling $`s`$-Wave Superconductivity](#microscopic--wave-superconductivity-model)
 3. [Josephson Junction on a Chain](#josephson-junction-on-a-chain)
     - [Finite Conventional Semiconductor](#finite-conventional-semiconductor)
     - [Superconducting Leads](#superconducting-leads)
     - [Stitching It Together](#stitching-it-together)
-
-
+4. [Results](#results)
 ## Tight Binding and LCAO
 
 Everything always boils down to solving the Schr&ouml;dinger equation.
@@ -40,7 +39,7 @@ And so now we need to work out how the shape of $H$ and its affect on our vector
 
 * $\sum_{n,\vec{R}}\epsilon_{n\vec{k}}\hat{n}_{\vec{k}}(\vec{R})$
     * (The sum of energies of each atomic orbital at each location times the number of electrons in that state.)
-* $\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^\dagger \hat{c}_{m\vec{0}}$
+* $\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^{\dagger} \hat{c}_{m\vec{0}}$
     + The energy of/ease with which an electron in state $m$ can "hop" to state $n$ at a site $\vec{R}$ away.
 * Interaction: Energy/ease with which a pair of electrons in two states separated by some distance transition to another pair of states in some other locations (or stay the same).
 * Etc.
@@ -49,11 +48,19 @@ The contributions we need to keep track of come from how complicated our system 
 
 * The ground state $s_1$ is going to be the most commonly occupied state orbital and is often sufficient by sheer relative number of , so we may only need to "iterate" over one value of $n$.
 * After some state-dependent distance, orbital wavefunctions decay exponentially, and so the likelihood of an electron in one place tunneling or "hopping" to another drops to a negligible amount, so we often only care about the hopping to nearest, and perhaps next-nearest, neighbors lattice sites.
-* Electric potential goes down like $1/r^2$, and so likewise may have only a small number of neighbors it affects at all, and a small likelihood of inducing a transition at all: The Hubbard Model only tracks the potential energy of two electrons at neighboring lattice sites *without transitioning*.
+* Electric potential goes down like $1/r^2$, scaling on top of the exponential rolloff for the wavefunctions, and so likewise may have only a small number of neighbors it affects at all, and a small likelihood of inducing a transition at all: The Hubbard Model only tracks the potential energy of two electrons at neighboring lattice sites *without transitioning*.
 
 All this ends up allowing us to work with a pretty sparse matrix that for some *fairly* large numbers of lattice sites can be solved with a computer or even by hand.
+## Microscopic $s$-wave Superconductivity Model
+### Normal Stuff:
+* Because we are working on a 1d chain we can index lattice sites with the single index $j$, with lattice position vectors along the single dimension $jR_x\hat{x}$.
+* Since we are only working with the $s_1$ orbital we can drop the $\alpha$ orbital iteration term altogether.
+* We will only worry about nearest-neighbor hopping and so we only need one value for our hopping matrix $t_{jk}(R_x)=-t$ with creation and annihilation only at neighboring sites i.e. $-t\left(c_{j}^{\dagger}c_{j+1}+c_{j+1}^{\dagger}c_j\right)$
 
-## Modeling $s$-wave Superconductivity
+### Superconducty Stuff
+Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable.
+
+These two electrons form a net spin-0 unit (integer spin means boson!) called a Cooper Pair which, as a unit, is subject to Bosonic Statistics instead of Fermionic Statistics. As Bosons, they are not subject to Pauli Exclusion and thus are free to join the other Cooper Pairs in a condensate of spinless, $2e^{-}$ charged objects which all share one singular ground state wavefunction. A Bose-Einstein Condensate.
 
 ## Josephson Junction on a Chain
 
@@ -62,5 +69,4 @@ All this ends up allowing us to work with a pretty sparse matrix that for some *
 ### Superconducting Leads
 
 ### Stitching it Together
-
-
+## Results
