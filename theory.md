@@ -21,7 +21,7 @@ $$H\ket{\psi_n}=E_n\ket{\psi_n}$$
 
 Identifying the Hamiltonian that best describes the energy of the system, and a useful basis of candidate states we can work from that quickly converge to the eigenstates $\ket{\psi_n}$.
 
-In a crystal of identical atoms, the potential is periodic: $V(\vec{r}+\vec{R}) = V(\vec{r})$ for any displacement vector between lattice points $\vec{R}$. The eigenfunction for the electrons in the potential is going to have to also be periodic in its magnitude, while the phase needs to linear in $\vec{R}$. In the LCAO approach, we use the sum of single-atom orbitals shifted to each site in the lattice as our orthonormal basis $\phi_{\alpha}(\vec{r}-\vec{R})$, that is:
+In a crystal of identical atoms, the potential is periodic: $V(\vec{r}+\vec{R}) = V(\vec{r})$ for any displacement vector between lattice points $\vec{R}$. The eigenfunction for the electrons in the potential is going to have to also be periodic in its magnitude, while the phase needs to linear in $\vec{R}$. In the LCAO approach, we use the sum of wannierized single-atom orbitals shifted to each site in the lattice as our orthonormal basis $\phi_{\alpha}(\vec{r}-\vec{R})$, that is:
 
 $$\ket{\psi_{n\vec{k}}(\vec{r})}=\sum_{\vec{R},\alpha}c_{n\alpha}(\vec{k})e^{i\vec{k}\cdot\vec{R}}\ket{\phi_{\alpha}(\vec{r}-\vec{R})}$$
 
@@ -39,7 +39,7 @@ And so now we need to work out how the shape of $H$ and its affect on our vector
 
 * $\sum_{n,\vec{R}}\epsilon_{n\vec{k}}\hat{n}_{\vec{k}}(\vec{R})$
     * (The sum of energies of each atomic orbital at each location times the number of electrons in that state.)
-* $\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^{\dagger} \hat{c}_{m\vec{0}}$
+* $`\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^{\dagger} \hat{c}_{m\vec{0}}`$
     + The energy of/ease with which an electron in state $m$ can "hop" to state $n$ at a site $\vec{R}$ away.
 * Interaction: Energy/ease with which a pair of electrons in two states separated by some distance transition to another pair of states in some other locations (or stay the same).
 * Etc.
