@@ -39,7 +39,7 @@ And so now we need to work out how the shape of $H$ and its affect on our vector
 
 * $\sum_{n,\vec{R}}\epsilon_{n\vec{k}}\hat{n}_{\vec{k}}(\vec{R})$
     * (The sum of energies of each atomic orbital at each location times the number of electrons in that state.)
-* $`\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^{\dagger} \hat{c}_{m\vec{0}}`$
+* $\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^{\dagger}\hat{c}_{m\vec{0}}$
     + The energy of/ease with which an electron in state $m$ can "hop" to state $n$ at a site $\vec{R}$ away.
 * Interaction: Energy/ease with which a pair of electrons in two states separated by some distance transition to another pair of states in some other locations (or stay the same).
 * Etc.
@@ -58,9 +58,21 @@ All this ends up allowing us to work with a pretty sparse matrix that for some *
 * We will only worry about nearest-neighbor hopping and so we only need one value for our hopping matrix $t_{jk}(R_x)=-t$ with creation and annihilation only at neighboring sites i.e. $-t\left(c_{j}^{\dagger}c_{j+1}+c_{j+1}^{\dagger}c_j\right)$
 
 ### Superconducty Stuff
-Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable.
+Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable. This means we need to model both spin-up $\uparrow$ and spin-down $\downarrow$ electrons as separate species.
 
-These two electrons form a net spin-0 unit (integer spin means boson!) called a Cooper Pair which, as a unit, is subject to Bosonic Statistics instead of Fermionic Statistics. As Bosons, they are not subject to Pauli Exclusion and thus are free to join the other Cooper Pairs in a condensate of spinless, $2e^{-}$ charged objects which all share one singular ground state wavefunction. A Bose-Einstein Condensate.
+We model the attraction by introducing a simple on-site interaction term $U$ to make any pair of electrons at a site hang out for a bit:
+
+$$-U\sum_{j}(\hat{n}_{j\uparrow}\hat{n}_{j\downarrow})$$
+
+These two electrons form a net spin-0 unit (integer spin means boson!) called a Cooper Pair which, as a unit, is subject to Bosonic Statistics instead of Fermionic Statistics. As Bosons, they are not subject to Pauli Exclusion and thus are free to join the other Cooper Pairs in a condensate reservoir of spinless, $2e^{-}$ charged objects.
+
+Rather than modeling a variable number of Cooper Pairs, we model them as a reservoir that removes and repairs pairs of electrons. This variable population exchanging with a reservoir puts us in the Grand Canonical statistical ensemble, so we choose a fermi level to form an equilibrium state around by introducing a chemical potential $\mu$ for the population of electrons at each site.
+
+$$-\mu\sum_{j,k}(\hat{n}_{j\uparrow}+\hat{n}_{j\downarrow})$$
+
+And of course we need to model the cooper pair function, making electrons at a site pop out of the system into the reservoir and back in from the reservoir:
+
+$$\sum$$
 
 ## Josephson Junction on a Chain
 
@@ -69,4 +81,5 @@ These two electrons form a net spin-0 unit (integer spin means boson!) called a 
 ### Superconducting Leads
 
 ### Stitching it Together
+
 ## Results
