@@ -39,7 +39,7 @@ And so now we need to work out how the shape of $H$ and its affect on our vector
 
 * $\sum_{n,\vec{R}}\epsilon_{n\vec{k}}\hat{n}_{\vec{k}}(\vec{R})$
     * (The sum of energies of each atomic orbital at each location times the number of electrons in that state.)
-* $`\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^{\dagger} \hat{c}_{m\vec{0}}`$
+* $\sum_{mn\vec{R}}t_{mn}(\vec{R})\hat{c}_{n\vec{R}}^{\dagger}\hat{c}_{m\vec{0}}$
     + The energy of/ease with which an electron in state $m$ can "hop" to state $n$ at a site $\vec{R}$ away.
 * Interaction: Energy/ease with which a pair of electrons in two states separated by some distance transition to another pair of states in some other locations (or stay the same).
 * Etc.
@@ -59,9 +59,23 @@ All this ends up allowing us to work with a pretty sparse matrix that for some *
 * Because wannierized atomic orbitals are orthogonalized over *both* energy and site displacements, we don't need to worry about the superposition overlap energies. That basically gets tucked away into the hopping term $t$.
 
 ### Superconductivity
-Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site orbital (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable.
+Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site orbital (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable. This means we need to model both spin-up $\uparrow$ and spin-down $\downarrow$ electrons as separate species.
 
-These two electrons form a net spin-0 unit (integer spin means boson!) called a Cooper Pair which, as a unit, is subject to Bosonic Statistics instead of Fermionic Statistics. As Bosons, they are not subject to Pauli Exclusion and thus are free to join the other Cooper Pairs in a condensate of spinless, $2e^{-}$ charged objects which all share one singular ground state wavefunction. A Bose-Einstein Condensate.
+We model the attraction by introducing a simple on-site interaction term $U$ to make any pair of electrons at a site hang out for a bit:
+
+$$-U\sum_{j}(\hat{n}_{j\uparrow}\hat{n}_{j\downarrow})$$
+
+These two electrons form a net spin-0 unit (integer spin means boson!) called a Cooper Pair which, as a unit, is subject to Bosonic Statistics instead of Fermionic Statistics. As Bosons, they are not subject to Pauli Exclusion and thus are free to join the other Cooper Pairs in a condensate reservoir of spinless, $2e^{-}$ charged objects.
+
+Rather than modeling a variable number of Cooper Pairs, we model them as a reservoir that removes and repairs pairs of electrons. This variable population exchanging with a reservoir puts us in the Grand Canonical statistical ensemble, so we choose a fermi level to form an equilibrium state around by introducing a chemical potential $\mu$ for the population of electrons at each site, which for our model can be the same everywhere.
+
+$$-\mu\sum_{j,k}(\hat{n}_{j\uparrow}+\hat{n}_{j\downarrow})$$
+
+The standard construction of the *Bugoliubov-deGennes* (BdG) Hamiltonian
+
+And of course we need to model the cooper pair function: an empty site can gain an $\uparrow$ and $\downarrow$ electron pay from the Cooper Pair reservoir, and a full site can give up its electrons to the reservoir. A more complicated model would consider pairs that don't share a site with coefficients that vary with distance and position, and triplet-state Cooper pairs that could form in a $p$-wave superconductor. For our model we only use electrons that share a site and we govern that process everywhere with the single complex value $\Delta$:
+
+$$-\Delta\sum_{j}\hat{c}_{j\uparrow}\hat{c}_{j,\downarrow}$$
 
 So we need to 
 
@@ -72,4 +86,5 @@ So we need to
 ### Superconducting Leads
 
 ### Stitching it Together
+
 ## Results
