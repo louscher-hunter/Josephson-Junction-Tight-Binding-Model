@@ -66,13 +66,15 @@ $$-U\sum_{j}(\hat{n}_{j\uparrow}\hat{n}_{j\downarrow})$$
 
 These two electrons form a net spin-0 unit (integer spin means boson!) called a Cooper Pair which, as a unit, is subject to Bosonic Statistics instead of Fermionic Statistics. As Bosons, they are not subject to Pauli Exclusion and thus are free to join the other Cooper Pairs in a condensate reservoir of spinless, $2e^{-}$ charged objects.
 
-Rather than modeling a variable number of Cooper Pairs, we model them as a reservoir that removes and repairs pairs of electrons. This variable population exchanging with a reservoir puts us in the Grand Canonical statistical ensemble, so we choose a fermi level to form an equilibrium state around by introducing a chemical potential $\mu$ for the population of electrons at each site.
+Rather than modeling a variable number of Cooper Pairs, we model them as a reservoir that removes and repairs pairs of electrons. This variable population exchanging with a reservoir puts us in the Grand Canonical statistical ensemble, so we choose a fermi level to form an equilibrium state around by introducing a chemical potential $\mu$ for the population of electrons at each site, which for our model can be the same everywhere.
 
 $$-\mu\sum_{j,k}(\hat{n}_{j\uparrow}+\hat{n}_{j\downarrow})$$
 
-And of course we need to model the cooper pair function, making electrons at a site pop out of the system into the reservoir and back in from the reservoir:
+The standard construction of the *Bugoliubov-deGennes* (BdG) Hamiltonian
 
-$$\sum$$
+And of course we need to model the cooper pair function: an empty site can gain an $\uparrow$ and $\downarrow$ electron pay from the Cooper Pair reservoir, and a full site can give up its electrons to the reservoir. A more complicated model would consider pairs that don't share a site with coefficients that vary with distance and position, and triplet-state Cooper pairs that could form in a $p$-wave superconductor. For our model we only use electrons that share a site and we govern that process everywhere with the single complex value $\Delta$:
+
+$$-\Delta\sum_{j}\hat{c}_{j\uparrow}\hat{c}_{j,\downarrow}$$
 
 ## Josephson Junction on a Chain
 
