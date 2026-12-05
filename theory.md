@@ -56,11 +56,14 @@ All this ends up allowing us to work with a pretty sparse matrix that for some *
 * Because we are working on a 1d chain we can index lattice sites with the single index $j$, with lattice position vectors along the single dimension $jR_x\hat{x}$.
 * Since we are only working with the $s_1$ orbital we can drop the $\alpha$ orbital iteration term altogether.
 * We will only worry about nearest-neighbor hopping and so we only need one value for our hopping matrix $t_{jk}(R_x)=-t$ with creation and annihilation only at neighboring sites i.e. $-t\left(c_{j}^{\dagger}c_{j+1}+c_{j+1}^{\dagger}c_j\right)$
+* Because wannierized atomic orbitals are orthogonalized over *both* energy and site displacements, we don't need to worry about the superposition overlap energies. That basically gets tucked away into the hopping term $t$.
 
-### Superconducty Stuff
-Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable.
+### Superconductivity
+Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site orbital (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable.
 
 These two electrons form a net spin-0 unit (integer spin means boson!) called a Cooper Pair which, as a unit, is subject to Bosonic Statistics instead of Fermionic Statistics. As Bosons, they are not subject to Pauli Exclusion and thus are free to join the other Cooper Pairs in a condensate of spinless, $2e^{-}$ charged objects which all share one singular ground state wavefunction. A Bose-Einstein Condensate.
+
+So we need to 
 
 ## Josephson Junction on a Chain
 
