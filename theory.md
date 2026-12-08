@@ -56,9 +56,10 @@ All this ends up allowing us to work with a pretty sparse matrix that for some *
 * Because we are working on a 1d chain we can index lattice sites with the single index $j$, with lattice position vectors along the single dimension $jR_x\hat{x}$.
 * Since we are only working with the $s_1$ orbital we can drop the $\alpha$ orbital iteration term altogether.
 * We will only worry about nearest-neighbor hopping and so we only need one value for our hopping matrix $t_{jk}(R_x)=-t$ with creation and annihilation only at neighboring sites i.e. $-t\left(c_{j}^{\dagger}c_{j+1}+c_{j+1}^{\dagger}c_j\right)$
+* Because wannierized atomic orbitals are orthogonalized over *both* energy and site displacements, we don't need to worry about the superposition overlap energies. That basically gets tucked away into the hopping term $t$.
 
-### Superconducty Stuff
-Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable. This means we need to model both spin-up $\uparrow$ and spin-down $\downarrow$ electrons as separate species.
+### Superconductivity
+Cooper Pairs are believed to be a primary mechanism giving rise to superconductivity. When two electrons land share a site orbital (which can happen when they have opposite spin), motion of the lattice of positive ions makes this a slightly lower energy state (attractive potential) that makes the situation stable. This means we need to model both spin-up $\uparrow$ and spin-down $\downarrow$ electrons as separate species.
 
 We model the attraction by introducing a simple on-site interaction term $U$ to make any pair of electrons at a site hang out for a bit:
 
@@ -75,6 +76,8 @@ The standard construction of the *Bugoliubov-deGennes* (BdG) Hamiltonian
 And of course we need to model the cooper pair function: an empty site can gain an $\uparrow$ and $\downarrow$ electron pay from the Cooper Pair reservoir, and a full site can give up its electrons to the reservoir. A more complicated model would consider pairs that don't share a site with coefficients that vary with distance and position, and triplet-state Cooper pairs that could form in a $p$-wave superconductor. For our model we only use electrons that share a site and we govern that process everywhere with the single complex value $\Delta$:
 
 $$-\Delta\sum_{j}\hat{c}_{j\uparrow}\hat{c}_{j,\downarrow}$$
+
+So we need to 
 
 ## Josephson Junction on a Chain
 
